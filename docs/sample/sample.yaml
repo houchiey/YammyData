@@ -1,0 +1,38 @@
+_DB: # DB
+  sample: # データベース・スキーマ
+    hoge: # テーブル
+      - _ROWID: "1" # レコード
+        _DATA:
+          hoge_id: "aaa"
+          col1: 111
+          col2: "111"
+      - _ROWID: "2"
+        _DATA:
+          hoge_id: "bbb"
+          col1: 222
+          col2: "222"
+    fuga:
+      - _ROWID: {{1 to 3}}
+        _DATA: 
+          fuga_id: {{random.string}}
+          hoge_id: {{hoge.1.hoge_id}}
+          col: "あいう"
+      - _ROWID: {{4 to 6}}
+        _DATA: 
+          fuga_id: {{random.string}}
+          hoge_id: {{hoge.2.hoge_id}}
+          col: "かきく"
+    piyo: 
+      - _ROWID: 1
+        _DATA:
+          piyo_id: aaa
+          fuga_id: {{fuga.1.fuga_id}}
+_API: # API
+  my.sample.com: # エンドポイント
+    order/list?page=1: # リソース
+      error: false
+      order_list:
+        - order: 
+            order_id: {{_DB.sample.hoge.1.hoge_id}}
+            product_id: {{_DB.sample.fuga.1.fuga_id}}
+            product_name: {{_DB.sample.fuga.1.col}}
